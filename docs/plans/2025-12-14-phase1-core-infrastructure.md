@@ -20,7 +20,7 @@
 **Step 1: Initialize Go module**
 
 ```bash
-cd /Users/haorangong/Github/chicogong/media-pipeline/.worktrees/core-infrastructure
+cd /Users/haorangong/Github/voice/infra/media-pipeline/.worktrees/core-infrastructure
 go mod init github.com/chicogong/media-pipeline
 ```
 
