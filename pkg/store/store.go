@@ -61,17 +61,17 @@ type Job struct {
 	Plan *schemas.ProcessingPlan `json:"plan,omitempty"`
 
 	// Current status
-	Status    schemas.JobState    `json:"status"`
-	Progress  *schemas.Progress   `json:"progress,omitempty"`
-	Error     *schemas.ErrorInfo  `json:"error,omitempty"`
-	StartedAt *time.Time          `json:"started_at,omitempty"`
-	CompletedAt *time.Time        `json:"completed_at,omitempty"`
+	Status      schemas.JobState   `json:"status"`
+	Progress    *schemas.Progress  `json:"progress,omitempty"`
+	Error       *schemas.ErrorInfo `json:"error,omitempty"`
+	StartedAt   *time.Time         `json:"started_at,omitempty"`
+	CompletedAt *time.Time         `json:"completed_at,omitempty"`
 
 	// Outputs
 	OutputFiles []schemas.OutputFile `json:"output_files,omitempty"`
 
 	// Metadata
-	RetryCount int `json:"retry_count"`
+	RetryCount int    `json:"retry_count"`
 	WorkerID   string `json:"worker_id,omitempty"`
 }
 

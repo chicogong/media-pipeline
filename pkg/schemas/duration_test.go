@@ -63,4 +63,3 @@ func TestDuration_JSONRoundTrip(t *testing.T) {
 		t.Fatalf("roundtrip mismatch: got=%v want=%v", d2.Duration, 90*time.Second)
 	}
 }
-

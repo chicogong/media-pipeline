@@ -12,8 +12,8 @@ type ProcessingPlan struct {
 	// Execution Plan
 	Nodes            []*PlanNode        `json:"nodes"`
 	Edges            []*PlanEdge        `json:"edges"`
-	ExecutionOrder   []string           `json:"execution_order"`   // Topological sort order
-	ExecutionStages  [][]string         `json:"execution_stages"`  // Parallel execution stages
+	ExecutionOrder   []string           `json:"execution_order"`             // Topological sort order
+	ExecutionStages  [][]string         `json:"execution_stages"`            // Parallel execution stages
 	ResourceEstimate *ResourceEstimates `json:"resource_estimate,omitempty"` // Resource estimates
 
 	// Generated Artifacts
@@ -91,18 +91,18 @@ type AudioStream struct {
 
 // NodeEstimates contains resource estimates for a node
 type NodeEstimates struct {
-	Duration time.Duration `json:"duration"` // Estimated processing time
-	MemoryMB int64         `json:"memory_mb"` // Peak memory in MB
-	DiskMB   int64         `json:"disk_mb"`   // Disk space in MB
+	Duration time.Duration `json:"duration"`            // Estimated processing time
+	MemoryMB int64         `json:"memory_mb"`           // Peak memory in MB
+	DiskMB   int64         `json:"disk_mb"`             // Disk space in MB
 	CPUCores float64       `json:"cpu_cores,omitempty"` // CPU cores utilized
 }
 
 // ResourceEstimates contains total resource estimates
 type ResourceEstimates struct {
 	NodeEstimates map[string]*NodeEstimates `json:"node_estimates"` // Per-node estimates
-	TotalDuration time.Duration              `json:"total_duration"` // Total processing time
-	PeakMemoryMB  int64                      `json:"peak_memory_mb"` // Peak memory across all stages
-	TotalDiskMB   int64                      `json:"total_disk_mb"`  // Total disk space needed
+	TotalDuration time.Duration             `json:"total_duration"` // Total processing time
+	PeakMemoryMB  int64                     `json:"peak_memory_mb"` // Peak memory across all stages
+	TotalDiskMB   int64                     `json:"total_disk_mb"`  // Total disk space needed
 }
 
 // FFmpegCommand represents a generated FFmpeg command

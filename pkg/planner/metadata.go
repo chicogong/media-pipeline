@@ -75,28 +75,28 @@ func (mp *MetadataPropagator) Propagate(ctx context.Context, graph *Graph) error
 			// Store metadata in node
 			node.Metadata = outputMetadata
 
-			case "output":
-				// Output nodes inherit metadata from their predecessor
-				predecessors := graph.GetPredecessors(nodeID)
-				if len(predecessors) == 0 {
-					return fmt.Errorf("output node %s has no predecessors", nodeID)
+		case "output":
+			// Output nodes inherit metadata from their predecessor
+			predecessors := graph.GetPredecessors(nodeID)
+			if len(predecessors) == 0 {
+				return fmt.Errorf("output node %s has no predecessors", nodeID)
 			}
 			if len(predecessors) > 1 {
 				return fmt.Errorf("output node %s has multiple predecessors", nodeID)
 			}
 
 			predNode := predecessors[0]
-				if predNode.Metadata == nil {
-					return fmt.Errorf("output node %s: predecessor %s has no metadata", nodeID, predNode.ID)
-				}
-
-				// Copy metadata to output node
-				node.Metadata = cloneMediaInfo(predNode.Metadata)
-
-			default:
-				return fmt.Errorf("unknown node type: %s", node.Type)
+			if predNode.Metadata == nil {
+				return fmt.Errorf("output node %s: predecessor %s has no metadata", nodeID, predNode.ID)
 			}
+
+			// Copy metadata to output node
+			node.Metadata = cloneMediaInfo(predNode.Metadata)
+
+		default:
+			return fmt.Errorf("unknown node type: %s", node.Type)
 		}
+	}
 
 	return nil
 }

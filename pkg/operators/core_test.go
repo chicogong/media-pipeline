@@ -9,7 +9,7 @@ import (
 
 type testOperator struct{}
 
-func (testOperator) Name() string     { return "test" }
+func (testOperator) Name() string       { return "test" }
 func (testOperator) Category() Category { return CategoryVideo }
 
 func (testOperator) Describe() *OperatorDescriptor {
@@ -48,7 +48,9 @@ func (testOperator) Describe() *OperatorDescriptor {
 	}
 }
 
-func (testOperator) ValidateParams(params map[string]interface{}) error { return StandardValidation(testOperator{}, params) }
+func (testOperator) ValidateParams(params map[string]interface{}) error {
+	return StandardValidation(testOperator{}, params)
+}
 func (testOperator) ComputeOutputMetadata(map[string]interface{}, []*schemas.MediaInfo) (*schemas.MediaInfo, error) {
 	return nil, nil
 }
@@ -121,4 +123,3 @@ func TestRegistry(t *testing.T) {
 		t.Fatalf("expected empty registry after reset, got=%d", got)
 	}
 }
-

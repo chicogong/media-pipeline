@@ -32,10 +32,10 @@ type JobStatus struct {
 
 // Progress represents job progress information
 type Progress struct {
-	OverallPercent      float64           `json:"overall_percent"`
-	CurrentStep         string            `json:"current_step"`
-	StepProgress        *StepProgress     `json:"step_progress,omitempty"`
-	EstimatedCompletion *time.Time        `json:"estimated_completion,omitempty"`
+	OverallPercent      float64       `json:"overall_percent"`
+	CurrentStep         string        `json:"current_step"`
+	StepProgress        *StepProgress `json:"step_progress,omitempty"`
+	EstimatedCompletion *time.Time    `json:"estimated_completion,omitempty"`
 }
 
 // StepProgress contains detailed progress for current step
@@ -86,12 +86,12 @@ type OutputFile struct {
 
 // ErrorInfo contains error details
 type ErrorInfo struct {
-	Code             string                 `json:"code"`
-	Message          string                 `json:"message"`
-	Details          map[string]interface{} `json:"details,omitempty"`
-	FFmpegStderr     string                 `json:"ffmpeg_stderr,omitempty"`
-	FFmpegExitCode   int                    `json:"ffmpeg_exit_code,omitempty"`
-	StackTrace       string                 `json:"stack_trace,omitempty"`
-	Retryable        bool                   `json:"retryable"`
-	RetryAfter       *time.Duration         `json:"retry_after,omitempty"`
+	Code           string                 `json:"code"`
+	Message        string                 `json:"message"`
+	Details        map[string]interface{} `json:"details,omitempty"`
+	FFmpegStderr   string                 `json:"ffmpeg_stderr,omitempty"`
+	FFmpegExitCode int                    `json:"ffmpeg_exit_code,omitempty"`
+	StackTrace     string                 `json:"stack_trace,omitempty"`
+	Retryable      bool                   `json:"retryable"`
+	RetryAfter     *time.Duration         `json:"retry_after,omitempty"`
 }

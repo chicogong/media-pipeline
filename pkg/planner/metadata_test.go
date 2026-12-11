@@ -67,7 +67,7 @@ func TestMetadataPropagator_PropagateSimple(t *testing.T) {
 			Format:    "mp4",
 			Duration:  60 * time.Second,
 			Size:      1024 * 1024 * 100, // 100 MB
-			BitRate:   5000000,            // 5 Mbps
+			BitRate:   5000000,           // 5 Mbps
 			StartTime: 0,
 		},
 		VideoStreams: []schemas.VideoStream{

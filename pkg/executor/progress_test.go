@@ -38,11 +38,11 @@ func TestProgressParser_ParseLineVariations(t *testing.T) {
 	parser := NewProgressParser()
 
 	testCases := []struct {
-		name         string
-		line         string
-		expectFrame  int
-		expectFPS    float64
-		expectSpeed  float64
+		name        string
+		line        string
+		expectFrame int
+		expectFPS   float64
+		expectSpeed float64
 	}{
 		{
 			name:        "normal progress",

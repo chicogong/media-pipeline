@@ -8,10 +8,10 @@ import (
 
 func TestParseURI(t *testing.T) {
 	tests := []struct {
-		uri      string
-		scheme   string
-		path     string
-		wantErr  bool
+		uri     string
+		scheme  string
+		path    string
+		wantErr bool
 	}{
 		{"https://example.com/video.mp4", "https", "example.com/video.mp4", false},
 		{"s3://bucket/key/video.mp4", "s3", "bucket/key/video.mp4", false},

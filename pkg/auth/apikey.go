@@ -10,12 +10,12 @@ import (
 
 // APIKey represents an API key
 type APIKey struct {
-	Key       string    `json:"key"`
-	UserID    string    `json:"user_id"`
-	Name      string    `json:"name"` // Friendly name for the key
-	CreatedAt time.Time `json:"created_at"`
+	Key       string     `json:"key"`
+	UserID    string     `json:"user_id"`
+	Name      string     `json:"name"` // Friendly name for the key
+	CreatedAt time.Time  `json:"created_at"`
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
-	Revoked   bool      `json:"revoked"`
+	Revoked   bool       `json:"revoked"`
 }
 
 // APIKeyManager manages API keys

@@ -49,10 +49,10 @@ func (p *Prober) Probe(ctx context.Context, filePath string) (*schemas.MediaInfo
 
 	// Build ffprobe command
 	args := []string{
-		"-v", "quiet",                    // Suppress logs
-		"-print_format", "json",          // Output JSON
-		"-show_format",                   // Show format info
-		"-show_streams",                  // Show stream info
+		"-v", "quiet", // Suppress logs
+		"-print_format", "json", // Output JSON
+		"-show_format",  // Show format info
+		"-show_streams", // Show stream info
 		filePath,
 	}
 
@@ -75,10 +75,10 @@ func (p *Prober) Probe(ctx context.Context, filePath string) (*schemas.MediaInfo
 func findFFprobe() string {
 	// Try common paths
 	candidates := []string{
-		"ffprobe",                         // In PATH
-		"/usr/local/bin/ffprobe",         // Homebrew on macOS
-		"/opt/homebrew/bin/ffprobe",      // Apple Silicon Homebrew
-		"/usr/bin/ffprobe",               // Linux
+		"ffprobe",                   // In PATH
+		"/usr/local/bin/ffprobe",    // Homebrew on macOS
+		"/opt/homebrew/bin/ffprobe", // Apple Silicon Homebrew
+		"/usr/bin/ffprobe",          // Linux
 	}
 
 	for _, path := range candidates {
@@ -106,9 +106,9 @@ type ffprobeFormat struct {
 }
 
 type ffprobeStream struct {
-	Index       int    `json:"index"`
-	CodecType   string `json:"codec_type"`
-	CodecName   string `json:"codec_name"`
+	Index     int    `json:"index"`
+	CodecType string `json:"codec_type"`
+	CodecName string `json:"codec_name"`
 
 	// Video fields
 	Width       int    `json:"width"`
@@ -117,12 +117,12 @@ type ffprobeStream struct {
 	PixelFormat string `json:"pix_fmt"`
 
 	// Audio fields
-	SampleRate  string `json:"sample_rate"`
-	Channels    int    `json:"channels"`
+	SampleRate string `json:"sample_rate"`
+	Channels   int    `json:"channels"`
 
 	// Common fields
-	BitRate     string `json:"bit_rate"`
-	Duration    string `json:"duration"`
+	BitRate  string `json:"bit_rate"`
+	Duration string `json:"duration"`
 }
 
 // parseFFprobeOutput parses ffprobe JSON output into MediaInfo
@@ -136,11 +136,11 @@ func parseFFprobeOutput(data []byte) (*schemas.MediaInfo, error) {
 
 	// Parse format info
 	info.Format = schemas.FormatInfo{
-		Filename: output.Format.Filename,
-		Format:   output.Format.FormatName,
-		Duration: parseDuration(output.Format.Duration),
-		Size:     parseInt64(output.Format.Size),
-		BitRate:  parseInt64(output.Format.BitRate),
+		Filename:  output.Format.Filename,
+		Format:    output.Format.FormatName,
+		Duration:  parseDuration(output.Format.Duration),
+		Size:      parseInt64(output.Format.Size),
+		BitRate:   parseInt64(output.Format.BitRate),
 		StartTime: parseDuration(output.Format.StartTime),
 	}
 
